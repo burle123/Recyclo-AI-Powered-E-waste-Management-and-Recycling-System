@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Recyclo - E-Waste Management</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: linear-gradient(135deg, #2196F3, #4CAF50);
+            color: white;
+            min-height: 100vh;
+        }
+
+        .header {
+            padding: 1rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: bold;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 1rem;
+        }
+
+        .nav-links a {
+            color: white;
+            text-decoration: none;
+            padding: 0.5rem 1rem;
+            border-radius: 5px;
+            background: rgba(255,255,255,0.1);
+        }
+
+        .nav-links a:hover {
+            background: rgba(255,255,255,0.2);
+        }
+
+        .hero {
+            text-align: center;
+            padding: 4rem 2rem;
+        }
+
+        .hero h1 {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            margin-bottom: 2rem;
+        }
+
+        .hero-buttons {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            padding: 1rem 2rem;
+            border: none;
+            border-radius: 5px;
+            text-decoration: none;
+            color: white;
+            font-size: 1rem;
+            cursor: pointer;
+        }
+
+        .btn-primary {
+            background: #FF5722;
+        }
+
+        .btn-secondary {
+            background: rgba(255,255,255,0.2);
+            border: 2px solid white;
+        }
+
+        .btn:hover {
+            opacity: 0.8;
+        }
+
+        .dashboard-section {
+            background: white;
+            color: #333;
+            padding: 2rem;
+            margin: 2rem;
+            border-radius: 10px;
+            text-align: center;
+        }
+
+        .dashboard-links {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1rem;
+            margin-top: 2rem;
+        }
+
+        .dashboard-btn {
+            padding: 1rem;
+            background: #f5f5f5;
+            border: 2px solid #ddd;
+            border-radius: 8px;
+            text-decoration: none;
+            color: #333;
+            display: block;
+        }
+
+        .dashboard-btn:hover {
+            border-color: #2196F3;
+            background: #f0f8ff;
+        }
+
+        .stats {
+            background: white;
+            color: #333;
+            padding: 2rem;
+            margin: 2rem;
+            border-radius: 10px;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1rem;
+            margin-top: 1rem;
+        }
+
+        .stat-card {
+            text-align: center;
+            padding: 1rem;
+            background: #f5f5f5;
+            border-radius: 8px;
+        }
+
+        .stat-number {
+            font-size: 2rem;
+            font-weight: bold;
+            color: #2196F3;
+        }
+
+        @media (max-width: 768px) {
+            .header {
+                flex-direction: column;
+                gap: 1rem;
+            }
+            
+            .hero h1 {
+                font-size: 2rem;
+            }
+            
+            .hero-buttons {
+                flex-direction: column;
+                align-items: center;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <div class="logo">♻️ Recyclo</div>
+        <div class="nav-links">
+            <a href="{% url 'client_login' %}">Login</a>
+            <a href="{% url 'vendor_register' %}">Register</a>
+        </div>
+    </div>
+
+    <div class="hero">
+        <h1>Recyclo</h1>
+        <p>AI-Powered E-Waste Management System</p>
+        <div class="hero-buttons">
+            <a href="register.html" class="btn btn-primary">Start Recycling</a>
+            <a href="login.html" class="btn btn-secondary">Login to Track</a>
+        </div>
+    </div>
+
+    <div class="dashboard-section">
+        <h2>Access Dashboards</h2>
+        <div class="dashboard-links">
+            <a href="{% url 'client_dashboard' %}" class="dashboard-btn">
+                👤 User Dashboard
+            </a>
+            <a href="{% url 'collector_dashboard' %}" class="dashboard-btn">
+                🚚 Collector Dashboard
+            </a>
+            <a href="{% url 'vendor_dashboard' %}" class="dashboard-btn">
+                ♻️ Recycler Dashboard
+            </a>
+            <a href="{% url 'admin_dashboard' %}" class="dashboard-btn">
+                ⚙️ Admin Dashboard
+            </a>
+        </div>
+    </div>
+
+    <div class="stats">
+        <h2>Our Impact</h2>
+        <div class="stats-grid">
+            <div class="stat-card">
+                <div class="stat-number">15,420</div>
+                <div>CO₂ Saved (kg)</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-number">8,765</div>
+                <div>Items Collected</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-number">342</div>
+                <div>Certified Recyclers</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-number">₹1,27,500</div>
+                <div>Rewards Distributed</div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>
